@@ -1,4 +1,4 @@
-name: My First Workflow
+name: Multiple Jobs Workflow
 
 on:
   push:
@@ -6,19 +6,21 @@ on:
       - main
 
 jobs:
-  first-job:
+
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
+      - name: Build application
+        run: echo "Building application..."
 
-      - name: Print welcome message
-        run: echo "Hello from my first CI/CD pipeline!"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test application
+        run: echo "Testing application..."
 
-      - name: Check current directory
-        run: pwd
-
-      - name: Check files
-        run: ls
-
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy application
+        run: echo "Deploying application..."
