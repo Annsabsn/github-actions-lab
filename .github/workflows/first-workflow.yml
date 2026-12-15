@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Print welcome message
-        run: echo "Hello GitHub Actions"
+        run: echo "Hello from my first CI/CD pipeline!"
 
       - name: Check current directory
         run: pwd
