@@ -1,1 +1,20 @@
+name: Lesson 1 - Hello GitHub Actions
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Print system info and files
+        run: |
+          echo "Hello! My first workflow is running."
+          uname -a
+          ls -la
