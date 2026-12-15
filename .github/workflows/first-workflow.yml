@@ -5,11 +5,22 @@ on:
     branches:
       - main
 
+
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main
+
 jobs:
   first-job:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
       - name: Print welcome message
         run: echo "Hello from my first CI/CD pipeline!"
 
@@ -18,3 +29,4 @@ jobs:
 
       - name: Check files
         run: ls
+
